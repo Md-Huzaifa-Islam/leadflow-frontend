@@ -7,6 +7,7 @@ right rep in milliseconds, and every routing decision explains itself.
 
 Next.js 15 (App Router) · TypeScript · Tailwind v4 · Radix/shadcn-style components · TanStack Query · dnd-kit · Recharts · Playwright
 
+<!-- Hero GIF of leads arriving live: TODO (owner), see leadflow-backend/docs/portfolio.md -->
 ![Leads table with live updates](docs/screenshots/leads.png)
 
 | Lead detail: why this rep, timeline, AI score attempts | Routing rules + simulator |
@@ -14,6 +15,8 @@ Next.js 15 (App Router) · TypeScript · Tailwind v4 · Radix/shadcn-style compo
 | ![Lead detail](docs/screenshots/lead-detail.png) | ![Routing](docs/screenshots/routing.png) |
 | **Pipeline (drag and drop)** | **Dashboard** |
 | ![Pipeline](docs/screenshots/pipeline.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+Case study, Loom script and the remaining owner items (live demo URL, recordings, API keys) are in the backend repo's `docs/portfolio.md`.
 
 ## Features
 
