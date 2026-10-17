@@ -115,7 +115,7 @@ function Dashboard() {
                 <CardTitle>Tier distribution</CardTitle>
                 <CardDescription>AI score tiers of leads in the window</CardDescription>
               </CardHeader>
-              <CardContent className="h-56">
+              <CardContent className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={a.tierDistribution.filter((t) => t.tier !== 'UNSCORED' || t.count)} layout="vertical" margin={{ left: 8, right: 36 }}>
                     <XAxis type="number" hide />
@@ -133,7 +133,7 @@ function Dashboard() {
                 <CardTitle>Conversion by source</CardTitle>
                 <CardDescription>Won ÷ leads from that source</CardDescription>
               </CardHeader>
-              <CardContent className="h-56">
+              <CardContent className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={a.conversionBySource.map((c) => ({ ...c, pct: Math.round(c.rate * 1000) / 10 }))} layout="vertical" margin={{ left: 8, right: 44 }}>
                     <XAxis type="number" hide domain={[0, 'dataMax']} />

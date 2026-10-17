@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Smoke tests run against a running stack (backend compose + frontend compose, or
- * `pnpm dev`). They create their own users, so they don't depend on seed data.
+ * Smoke tests run against a running, seeded stack (backend compose + `pnpm seed`, then
+ * the frontend compose or `pnpm dev`). They sign in with the seeded demo admin.
  */
 export default defineConfig({
   testDir: './e2e',
