@@ -26,6 +26,11 @@
   --ring: oklch(0.52 0.12 195);
   --sidebar: oklch(0.975 0.004 265);
   --radius: 0.6rem;
+  /* Chart categorical slots (validated order; see the dataviz reference palette). */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
 }
 
 .dark {
@@ -51,6 +56,10 @@
   --input: oklch(0.32 0.014 265);
   --ring: oklch(0.72 0.12 190);
   --sidebar: oklch(0.18 0.013 265);
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
 }
 
 @theme inline {
