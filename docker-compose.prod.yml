@@ -1,0 +1,15 @@
+# Production override (VPS):
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build --wait
+# No host port: Caddy (on the external `proxy` network) reaches the app as leadflow-web:3000.
+# The browser only talks to this origin; /api/v1/* is rewritten to the backend on leadflow-net.
+services:
+  web:
+    ports: !reset []
+    networks:
+      leadflow: {}
+      proxy:
+        aliases: [leadflow-web]
+
+networks:
+  proxy:
+    external: true
