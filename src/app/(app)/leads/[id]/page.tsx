@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { use, useState } from 'react';
 import { useAuth } from '@/components/auth/auth-provider';
 import { ScoreBadge, StatusBadge } from '@/components/leads/badges';
+import { ConversationPanel } from '@/components/followup/conversation-panel';
 import { Timeline } from '@/components/leads/timeline';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -223,6 +224,7 @@ export default function LeadPage({ params }: { params: Promise<{ id: string }> }
               )}
             </CardContent>
           </Card>
+          <ConversationPanel leadId={l.id} />
           <Card>
             <CardHeader>
               <CardTitle>Activity</CardTitle>
