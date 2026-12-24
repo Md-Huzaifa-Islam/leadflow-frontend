@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import type { LiveEvent } from '@/lib/types';
 
-export const LIVE_EVENT_TYPES: LiveEvent['type'][] = ['lead.created', 'lead.updated', 'lead.assigned', 'lead.unassigned', 'lead.status_changed', 'lead.sla_breached'];
+export const LIVE_EVENT_TYPES: LiveEvent['type'][] = ['lead.created', 'lead.updated', 'lead.assigned', 'lead.unassigned', 'lead.status_changed', 'lead.sla_breached', 'lead.replied', 'lead.meeting_booked', 'lead.opted_out'];
 type Listener = (e: LiveEvent) => void;
 const listeners = new Set<Listener>();
 
@@ -42,6 +42,7 @@ export function useLiveEvents() {
       void queryClient.invalidateQueries({ queryKey: ['leads'] });
       void queryClient.invalidateQueries({ queryKey: ['pipeline'] });
       void queryClient.invalidateQueries({ queryKey: ['analytics'] });
+      void queryClient.invalidateQueries({ queryKey: ['followup-stats'] });
       for (const id of leadIds) void queryClient.invalidateQueries({ queryKey: ['lead', id] });
     };
     const onEvent = (msg: MessageEvent<string>) => {
@@ -52,6 +53,9 @@ export function useLiveEvents() {
       }
       if (event.type === 'lead.unassigned') {
         toast.message('Lead sent to the unassigned queue', { description: String(event.data?.reason ?? '') });
+      }
+      if (event.type === 'lead.meeting_booked') {
+        toast.success('Call booked', { description: event.data?.startsAt ? new Date(String(event.data.startsAt)).toLocaleString() : undefined });
       }
       pending.add(event.leadId);
       timer ??= setTimeout(flush, 400);
