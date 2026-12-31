@@ -73,6 +73,12 @@ jobs:
           printf 'LOGIN_RATE_LIMIT_PER_MINUTE=1000\nINTAKE_RATE_LIMIT_PER_MINUTE=1000\n' > .env
           docker compose up -d --build --wait
           docker compose exec -T api node dist/seed/seed.js
+      # Routing only assigns reps who are on shift, so without this the tests fail at night (US time).
+      - name: Put every seeded rep on shift around the clock
+        working-directory: .backend
+        run: |
+          docker compose exec -T postgres psql -U leadflow -d leadflow -v ON_ERROR_STOP=1 \
+            -c "UPDATE users SET work_start = '00:00', work_end = '24:00', work_days = '{1,2,3,4,5,6,7}'"
       - name: Start web
         run: docker compose up -d --build --wait
       - uses: pnpm/action-setup@v6
