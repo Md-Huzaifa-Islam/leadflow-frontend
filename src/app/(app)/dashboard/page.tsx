@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Skeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
 import { formatMinutes, formatMs } from '@/lib/display';
+import { formatSeconds, useFollowupStats } from '@/lib/followup';
 import type { Analytics } from '@/lib/types';
 import { cn, formatDay } from '@/lib/utils';
 
@@ -45,6 +46,20 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
         {hint && <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>}
       </CardContent>
     </Card>
+  );
+}
+
+function FollowupRow({ days }: { days: number }) {
+  const f = useFollowupStats(days).data;
+  if (!f) return <Skeleton className="h-28" />;
+  const pct = (r: number) => `${(r * 100).toFixed(1)}%`;
+  return (
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" data-testid="followup-stats">
+      <Stat label="First text sent" value={formatSeconds(f.speedToLeadSeconds.p50)} hint={`median after routing · p90 ${formatSeconds(f.speedToLeadSeconds.p90)}`} />
+      <Stat label="Leads texted" value={f.enrolled.toLocaleString()} hint={`${f.active} still in a sequence`} />
+      <Stat label="Reply rate" value={pct(f.replyRate)} hint={`${f.replied} replied · ${f.optedOut} opted out`} />
+      <Stat label="Calls booked" value={f.booked.toLocaleString()} hint={`${pct(f.bookingRate)} of leads texted`} />
+    </div>
   );
 }
 
@@ -88,6 +103,8 @@ function Dashboard() {
             <Stat label="Speed to lead" value={formatMinutes(a.speedToLead.medianMinutes)} hint={`median · p90 ${formatMinutes(a.speedToLead.p90Minutes)}`} />
             <Stat label="Intake → rep" value={formatMs(a.assignmentLatency.p50Ms)} hint={`p50 · p95 ${formatMs(a.assignmentLatency.p95Ms)}`} />
           </div>
+
+          <FollowupRow days={days} />
 
           <Card>
             <CardHeader>

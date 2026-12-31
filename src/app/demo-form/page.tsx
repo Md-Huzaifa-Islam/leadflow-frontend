@@ -80,6 +80,13 @@ export default function DemoFormPage() {
                     <Input id="title" name="title" autoComplete="organization-title" />
                   </Field>
                 </div>
+                <Field label="Mobile (optional)" htmlFor="phone" hint="Include the country code, e.g. +1 415 555 0142">
+                  <Input id="phone" name="phone" type="tel" autoComplete="tel" />
+                </Field>
+                <label className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <input type="checkbox" name="messaging_consent" className="mt-1" />
+                  Text me about my request by SMS or WhatsApp. Reply STOP any time to opt out.
+                </label>
                 <Field label="What are you looking for?" htmlFor="message">
                   <Textarea id="message" name="message" rows={3} placeholder="We'd like a demo and pricing for a 40-person sales team…" />
                 </Field>

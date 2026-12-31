@@ -15,6 +15,10 @@ Next.js 15 (App Router) · TypeScript · Tailwind v4 · Radix/shadcn-style compo
 | ![Lead detail](docs/screenshots/lead-detail.png) | ![Routing](docs/screenshots/routing.png) |
 | **Pipeline (drag and drop)** | **Dashboard** |
 | ![Pipeline](docs/screenshots/pipeline.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+| **Follow-up: AI text in seconds, reply, booking link** | **Lead's booking page** |
+| ![Follow-up conversation](docs/screenshots/followup-conversation.png) | ![Booking page](docs/screenshots/booking.png) |
+| **Follow-up sequences and settings** | |
+| ![Follow-up settings](docs/screenshots/followup-settings.png) | |
 
 Case study, Loom script and the remaining owner items (live demo URL, recordings, API keys) are in the backend repo's `docs/portfolio.md`.
 
@@ -22,13 +26,16 @@ Case study, Loom script and the remaining owner items (live demo URL, recordings
 
 - **Leads** (`/leads`): dense table, filters (tier, status, stage, owner, source, date), search with the `/` shortcut, saved views, bulk stage change and reassignment, score badge with the AI's three reasons on hover; new leads appear live over SSE.
 - **Lead detail** (`/leads/[id]`): “Why this rep?” with the stored routing explanation, activity timeline (created, merged, enriched, scored, assigned, SLA, stage, notes, calls, emails, CRM sync), every scoring attempt with raw output, notes/calls/emails, reassign, rescore.
+- **Follow-up** (lead page): the SMS/WhatsApp conversation with sequence status (step, next send, stop reason), the AI/template/auto-reply source of each message, delivery state and reply intent, upcoming calls, the lead's booking link, a reply box for the rep (stops the sequence; WhatsApp is locked to templates outside the 24-hour window), start/stop, and *Simulate reply* when the demo provider is active.
+- **Follow-up settings** (`/settings/followup`): sequences with AI or template steps, delays, tiers and WhatsApp template ids (validated with the backend's own schema), on/off, per-sequence reply and booking rates; quiet hours, company name and auto booking-link reply.
+- **Booking page** (`/book/[token]`, public): the owner's free 30-minute slots in the visitor's time zone, a clear "booked" state, or a hand-off to Cal.com.
 - **Pipeline** (`/pipeline`): New → Contacted → Qualified → Proposal → Won/Lost with drag and drop (optimistic, snaps back if the API refuses, e.g. reopening for a rep at capacity).
 - **Routing** (`/settings/routing`): sortable rules, recursive AND/OR condition builder, strategies (round robin, weighted, least loaded, territory with a country map), and a simulator that shows the matched rule, the rep and why.
 - **Settings:** scoring ICP and HOT-lead SLA, team capacity/hours/weights, intake sources with a copy-paste embed snippet and a CSV import wizard (map → preview → background import with per-row errors), integrations (HubSpot sync status and logs, signed webhook endpoints with deliveries and redelivery).
-- **Dashboard** (`/dashboard`): leads per day by source, tier distribution, speed-to-lead, intake → rep latency, conversion by source, rep workload vs capacity.
+- **Dashboard** (`/dashboard`): first text after routing (p50/p90), leads texted, reply rate, calls booked, leads per day by source, tier distribution, speed-to-lead, intake → rep latency, conversion by source, rep workload vs capacity.
 - **Ops** (`/ops`): live BullMQ queue counts and workers, failed jobs with retry, the last 50 raw intake events with replay.
 - **Mock HubSpot** (`/mock-hubspot`): the contacts the mock CRM received; change a lifecycle stage there and pull to see the lead move.
-- **Public demo form** (`/demo-form`): posts to the real intake endpoint.
+- **Public demo form** (`/demo-form`): posts to the real intake endpoint, with an optional mobile number and SMS/WhatsApp consent.
 - Dark mode, skeletons, toasts, keyboard-accessible controls, role-aware navigation (admin / manager / rep).
 
 ## Run it

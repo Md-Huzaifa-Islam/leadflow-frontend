@@ -49,9 +49,22 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v7
+      # A web branch that needs backend changes runs against the backend branch of the same name.
+      - name: Pick backend branch
+        id: backend
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+          TOKEN: ${{ secrets.BACKEND_REPO_TOKEN || github.token }}
+        run: |
+          if git ls-remote --exit-code --heads "https://x-access-token:${TOKEN}@github.com/Md-Huzaifa-Islam/leadflow-backend.git" "$REF" >/dev/null; then
+            echo "ref=$REF" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v7
         with:
           repository: Md-Huzaifa-Islam/leadflow-backend
+          ref: ${{ steps.backend.outputs.ref }}
           path: .backend
           token: ${{ secrets.BACKEND_REPO_TOKEN || github.token }}
       - name: Start backend and seed demo data

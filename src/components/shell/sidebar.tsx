@@ -1,6 +1,6 @@
 'use client';
 
-import { Activity, BarChart3, Building2, Columns3, Gauge, Inbox, Plug, Route, Sparkles, Users, type LucideIcon } from 'lucide-react';
+import { Activity, BarChart3, Building2, Columns3, Gauge, Inbox, MessageSquareText, Plug, Route, Sparkles, Users, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/components/auth/auth-provider';
@@ -24,6 +24,7 @@ const MAIN: NavItem[] = [
 const SETTINGS: NavItem[] = [
   { href: '/settings/routing', label: 'Routing', icon: Route, role: 'MANAGER' },
   { href: '/settings/scoring', label: 'Scoring', icon: Sparkles },
+  { href: '/settings/followup', label: 'Follow-up', icon: MessageSquareText, role: 'MANAGER' },
   { href: '/settings/team', label: 'Team', icon: Users },
   { href: '/settings/sources', label: 'Sources', icon: Gauge, role: 'MANAGER' },
   { href: '/settings/integrations', label: 'Integrations', icon: Plug, role: 'MANAGER' },

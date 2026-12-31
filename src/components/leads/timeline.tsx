@@ -1,4 +1,4 @@
-import { ArrowRightLeft, CircleAlert, CircleDot, Cloud, GitMerge, Mail, MessageSquare, Phone, Route, Sparkles, UserCheck, Wand2, type LucideIcon } from 'lucide-react';
+import { ArrowRightLeft, BellOff, CalendarCheck, CircleAlert, CircleDot, CircleStop, Cloud, GitMerge, Mail, MessageSquare, MessageSquareReply, Phone, Route, Send, Sparkles, UserCheck, Wand2, type LucideIcon } from 'lucide-react';
 import { STAGE_LABEL, timeAgo } from '@/lib/display';
 import type { Stage } from '@/lib/shared';
 import type { Activity, ActivityType } from '@/lib/types';
@@ -18,7 +18,15 @@ const ICON: Record<ActivityType, { icon: LucideIcon; className: string }> = {
   CALL: { icon: Phone, className: 'bg-success/15 text-success' },
   EMAIL: { icon: Mail, className: 'bg-sky-500/15 text-sky-700 dark:text-sky-300' },
   CRM_SYNCED: { icon: Cloud, className: 'bg-secondary text-secondary-foreground' },
+  MESSAGE_SENT: { icon: Send, className: 'bg-sky-500/15 text-sky-700 dark:text-sky-300' },
+  MESSAGE_RECEIVED: { icon: MessageSquareReply, className: 'bg-success/15 text-success' },
+  OPTED_OUT: { icon: BellOff, className: 'bg-destructive/15 text-destructive' },
+  MEETING_BOOKED: { icon: CalendarCheck, className: 'bg-success/15 text-success' },
+  FOLLOWUP_STOPPED: { icon: CircleStop, className: 'bg-secondary text-secondary-foreground' },
 };
+
+const CHANNEL_LABEL: Record<string, string> = { SMS: 'SMS', WHATSAPP: 'WhatsApp' };
+const AUTHOR_LABEL: Record<string, string> = { ai: 'AI follow-up', template: 'Follow-up', system: 'Automatic reply', rep: 'Message' };
 
 const str = (v: unknown) => (v === undefined || v === null ? '' : String(v));
 
@@ -51,6 +59,16 @@ function describe(a: Activity): { title: string; body?: string } {
       return { title: 'Email logged', body: str(p.body) };
     case 'CRM_SYNCED':
       return { title: `Synced to ${p.provider === 'mock' ? 'mock HubSpot' : 'HubSpot'}`, body: `Contact ${str(p.externalId)}` };
+    case 'MESSAGE_SENT':
+      return { title: `${AUTHOR_LABEL[str(p.author)] ?? 'Message'} sent by ${CHANNEL_LABEL[str(p.channel)] ?? str(p.channel)}`, body: str(p.body) };
+    case 'MESSAGE_RECEIVED':
+      return { title: `Replied by ${CHANNEL_LABEL[str(p.channel)] ?? str(p.channel)}`, body: str(p.body) };
+    case 'OPTED_OUT':
+      return { title: 'Opted out of messages', body: str(p.body) };
+    case 'MEETING_BOOKED':
+      return { title: `Call booked${p.provider === 'calcom' ? ' on Cal.com' : ''}`, body: p.startsAt ? new Date(str(p.startsAt)).toLocaleString() : undefined };
+    case 'FOLLOWUP_STOPPED':
+      return { title: 'Follow-up stopped', body: str(p.reason) };
   }
 }
 

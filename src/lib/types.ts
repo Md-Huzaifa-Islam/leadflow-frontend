@@ -52,7 +52,8 @@ export interface Page<T> {
 
 export type ActivityType =
   | 'CREATED' | 'DUPLICATE_MERGED' | 'ENRICHED' | 'SCORED' | 'ASSIGNED' | 'UNASSIGNED' | 'REASSIGNED'
-  | 'SLA_BREACHED' | 'STAGE_CHANGED' | 'NOTE' | 'CALL' | 'EMAIL' | 'CRM_SYNCED';
+  | 'SLA_BREACHED' | 'STAGE_CHANGED' | 'NOTE' | 'CALL' | 'EMAIL' | 'CRM_SYNCED'
+  | 'MESSAGE_SENT' | 'MESSAGE_RECEIVED' | 'OPTED_OUT' | 'MEETING_BOOKED' | 'FOLLOWUP_STOPPED';
 
 export interface Activity {
   id: string;
@@ -259,7 +260,7 @@ export interface SavedView {
 }
 
 export interface LiveEvent {
-  type: 'lead.created' | 'lead.updated' | 'lead.assigned' | 'lead.unassigned' | 'lead.status_changed' | 'lead.sla_breached';
+  type: 'lead.created' | 'lead.updated' | 'lead.assigned' | 'lead.unassigned' | 'lead.status_changed' | 'lead.sla_breached' | 'lead.replied' | 'lead.meeting_booked' | 'lead.opted_out';
   leadId: string;
   at: string;
   data?: Record<string, unknown>;

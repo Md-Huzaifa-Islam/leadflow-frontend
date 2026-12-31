@@ -12,3 +12,5 @@ One line per decision, with the reason.
 - The pipeline moves cards optimistically and snaps back when the API refuses (e.g. reopening a lead whose owner is at capacity).
 - Charts use a validated categorical palette (`--series-1..4`, separate light/dark steps) with neutral legend text; single-series bars use one hue with direct labels.
 - Playwright signs in with the seeded demo admin (the stack must be seeded) and restores what it changes.
+- The booking page is public and token-scoped, so it calls the API with plain `fetch` (not the app client, which treats a 401 as an expired session) and shows slots in the visitor's own time zone.
+- The conversation query lives under `['lead', id]`, so the existing live-event and mutation invalidation refreshes it without new wiring.
